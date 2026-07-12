@@ -1,0 +1,44 @@
+/*
+Problem:
+LeetCode 5 - Longest Palindromic Substring
+
+Approach:
+1. Consider every character as the center.
+2. Expand for odd-length palindrome.
+3. Expand for even-length palindrome.
+4. Update the longest palindrome found.
+
+Time Complexity: O(n^2)
+Space Complexity: O(1)
+*/
+
+
+class Solution {
+    int start=0;
+    int maxlen=0;
+    public String longestPalindrome(String s) {
+     
+        if(s==null|| s.length()==0){
+            return "";
+        }
+        for(int i=0;i<s.length();i++){
+                expand(s,i,i+1);
+                expand(s,i,i);
+            
+        }
+        return s.substring(start,start+maxlen);
+        
+    }
+    public void expand(String s, int left,int right){
+        while(left>=0 && right<s.length() && s.charAt(left)==s.charAt(right)){
+            left--;
+            right++;
+        }
+       int len=right-left-1;
+       if(len>maxlen){
+        maxlen=len;
+        start=left+1;
+       }
+        
+    }
+}
